@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>F1 Kart</title>
+<meta name="description" content="Oyuncak gibi araçlarla, gerçek pist çizimlerinde F1 yarışı. 11 takım, 22 pilot, 8 pist, kariyer. Tarayıcıda oynanır.">
+<meta property="og:type" content="website"><meta property="og:title" content="F1 Kart"><meta property="og:description" content="Oyuncak gibi F1 araçlarıyla 8 gerçek pistte yarış. Tarayıcıda, ücretsiz."><meta property="og:url" content="https://f1-kart.vercel.app/"><meta property="og:image" content="https://f1-kart.vercel.app/img/kart.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/ikon.png"><link rel="apple-touch-icon" href="img/ikon180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#0e0f14"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="stil.css"></head>
+<body data-e="yukle"><canvas id="c"></canvas>
+<main id="menu" class="ek">
+  <h1><img src="img/logo.webp" alt="F1 Kart"></h1>
+  <div class="ayar"><button class="bSes"></button><button class="bMuz"></button></div>
+  <section id="sol"><img id="tlogo" alt=""><h2 id="tad"></h2><div id="pilotlar"></div></section>
+  <div class="git"><button id="bKariyer" class="ana"></button><button id="bYaris">Serbest yarış<small>Her takım, her pist açık</small></button><button id="bSezon"></button></div>
+  <nav id="takimlar" aria-label="Takımlar"></nav>
+</main>
+<main id="kariyer" class="ek"><section>
+  <header><button id="kGeri">Geri</button><img id="kTakim" alt=""><b id="kPara" class="pr"></b><span><small>İtibar</small><b id="kItibar"></b></span></header>
+  <nav id="kSek"><button data-s="yaris">Yarış</button><button data-s="garaj">Garaj</button><button data-s="takim">Takım</button><button data-s="kupa">Kupalar</button></nav>
+  <div id="kIc"></div><button id="kBas" class="ana"></button></section></main>
+<main id="pist" class="ek"><header><button id="bGeri">Geri</button><h2>Pist seç</h2></header>
+  <div id="pistler"></div>
+  <aside id="secili"><div id="buyukPist"></div><div class="secim"><div><h3>Uzunluk</h3><div id="oTur" class="grup"></div></div><div><h3>Rakipler</h3><div id="oZor" class="grup"></div></div><div><h3>Sürüş yardımı</h3><div id="oYar" class="grup"></div></div><p id="zAcik"></p></div><button id="bBasla" class="ana">Işıkları yak</button></aside></main>
+<div id="hud" class="ek">
+  <div id="kule"><header><b>F1</b><span>Tur <i id="tursay"></i></span></header><ol id="sirala"></ol><ul id="hdf"></ul></div>
+  <div id="yuva"><div id="esya"><img alt=""><b></b></div><small></small></div>
+  <div id="isiklar"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="zmn"><canvas id="harita"></canvas><p><small>Süre</small><b id="sure"></b></p><p><small>Rekor</small><b id="rekor"></b></p></div>
+  <div id="poz"><b>14</b><span id="para"><i></i><em>0</em></span></div>
+  <div id="gosterge"><svg viewBox="0 0 200 200"><path class="iz" d="M46 171A88 88 0 1 1 188 100"/><path id="ibre" d="M46 171A88 88 0 1 1 188 100" pathLength="100"/></svg><span id="vites">N</span><b id="hiz">0</b><small>km/s</small></div>
+  <div id="buyuk"></div><div id="bildir"></div><div id="uyari"><img alt=""><b>Lastik geliyor</b></div>
+  <div id="telsiz"><i></i><div><b></b><p></p></div></div><div id="turbilgi"></div><div id="ters"></div>
+  <div class="dugme"><button id="dSif" aria-label="Piste dön">↺</button><button id="dKam" aria-label="Kamera">Kamera</button><button id="dDur" aria-label="Duraklat">II</button></div>
+  <div id="dokun"><button data-b="sol" aria-label="Sola">◀</button><button data-b="sag" aria-label="Sağa">▶</button><button data-b="fren" class="fr">Fren</button><button data-b="drift" class="tb">Drift</button><button data-b="esya" class="es">Eşya</button></div>
+</div>
+<main id="dur" class="ek"><div class="kutu dar"><h2>Mola</h2><button id="devam" class="ana">Devam et</button><button id="bastan">Yarışı baştan başlat</button><div class="ayar2"><button class="bSes"></button><button class="bMuz"></button></div><button class="cik">Garaja dön</button><dl class="tus"><dt>Ok tuşları, WASD</dt><dd>sürüş</dd><dt>Boşluk</dt><dd>virajda basılı tut: drift, bırak: hızlan</dd><dt>Shift, X, Enter</dt><dd>eşyayı kullan</dd><dt>C, B, R</dt><dd>kamera, arkaya bak, piste dön</dd></dl></div></main>
+<main id="sonuc" class="ek"><div class="kutu"><h2></h2><p class="alt"></p><div id="sekme" class="grup"><button>Yarış</button><button>Şampiyona</button><button>Kazanç</button></div><ol id="sL" class="liste"></ol><ol id="sP" class="liste"></ol><div id="sK"></div><footer><button id="ileri" class="ana"></button><button class="cik">Garaja dön</button></footer></div></main>
+<div id="yukle" class="ek"><div><h1><img src="img/logo.webp" alt="F1 Kart"></h1><p>Pist kuruluyor… İlk açılış biraz sürebilir.</p></div><p class="nt">Hayran yapımı, ücretsiz oyun. Formula 1, takımlar ve sponsorlarla resmî bir bağlantısı yoktur, adlar ve logolar sahiplerine aittir. Pist çizgileri: bacinger/f1-circuits (MIT). Ağaç modelleri: DJMaesen ve evolveduk (CC BY).</p></div>
+<script src="ses/efekt.js"></script><script src="model/araba.js"></script><script src="model/kafa.js"></script><script src="model/figur.js"></script><script src="model/cevre.js"></script><script src="oyun.js"></script></body></html>
